@@ -183,3 +183,33 @@ class GazeDetector:
 
     def close(self):
         self.landmarker.close()
+
+
+if __name__ == "__main__":
+    import time
+    
+    cap = cv2.VideoCapture(0)
+    detector = GazeDetector()
+    
+    print("Press 'q' to quit")
+    try:
+        while True:
+            ret, frame = cap.read()
+            if not ret:
+                break
+                
+            result = detector.process_frame(frame)
+            
+            if result['success']:
+                left = result['left_eye']
+                right = result['right_eye']
+                print(f"\rHorizontal: L={left['h_ratio']:.2f} R={right['h_ratio']:.2f} | "
+                      f"Vertical: L={left['v_ratio']:.2f} R={right['v_ratio']:.2f}", end="")
+            
+            cv2.imshow("Gaze Tracking", frame)
+            if cv2.waitKey(1) & 0xFF == ord('q'):
+                break
+    finally:
+        cap.release()
+        cv2.destroyAllWindows()
+        detector.close()
