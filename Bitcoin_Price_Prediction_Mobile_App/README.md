@@ -88,7 +88,7 @@ python train.py
 # Launch server
 uvicorn app:app --host 0.0.0.0 --port 8000 --reload
 ```
-Once started, the backend API documentation will be available at `http://10.0.2.2:8000` (or `http://localhost:8000/docs`).
+Once started, the backend API documentation (Swagger UI) will be available at `http://localhost:8000/docs`. Android Emulator users should open `http://10.0.2.2:8000/docs`.
 
 ### 2. Run the Flutter Mobile App
 Ensure you have the Flutter SDK installed on your system. Navigate to the `frontend` folder:
