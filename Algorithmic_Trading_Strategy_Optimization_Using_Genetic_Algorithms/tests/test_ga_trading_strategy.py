@@ -1,5 +1,11 @@
 """
 Unit Tests for Genetic Algorithm Trading Strategy Optimization Module.
+
+Covers OHLC data validation, technical indicators (SMA, RSI, MACD),
+chromosome bounds/sanitization, GA operators, backtesting, and optimization.
+
+Run from the repository root with:
+    python -m unittest Algorithmic_Trading_Strategy_Optimization_Using_Genetic_Algorithms/tests/test_ga_trading_strategy.py -v
 """
 
 import copy
@@ -13,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 # Core Engine Functions & Classes for Unit Testing
+# Mapping: gene_name -> (min_value, max_value, is_integer)
 GENE_BOUNDS: Dict[str, Tuple[float, float, bool]] = {
     "rsi_buy_threshold": (15.0, 45.0, False),
     "rsi_sell_threshold": (55.0, 85.0, False),
