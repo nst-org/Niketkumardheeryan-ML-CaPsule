@@ -52,6 +52,14 @@ def load_artifacts():
 
 try:
     data = load_artifacts()
+    nn_model = data["model"].to(DEVICE)
+    nn_model.eval()
+    lgb_model = data["res_model"]
+    scaler = data["scaler"]
+    encoders = data["label_encoders"]
+
+    # THE FIX: Dynamically pull the EXACT column names and EXACT order from the saved scaler
+    num_cols = list(scaler.feature_names_in_)
 except FileNotFoundError as error:
     st.error("The trained AQI model is not available yet.")
     st.info(
@@ -60,20 +68,12 @@ except FileNotFoundError as error:
     )
     st.code(str(error))
     st.stop()
-except (KeyError, OSError, ValueError) as error:
+except (KeyError, OSError, ValueError, TypeError, AttributeError) as error:
     st.error("The AQI model artifact could not be loaded.")
     st.info("Regenerate `weights.pkl` by running all cells in `AQI_pred.ipynb`.")
     st.code(f"{type(error).__name__}: {error}")
     st.stop()
 
-nn_model = data["model"].to(DEVICE)
-nn_model.eval()
-lgb_model = data["res_model"]
-scaler = data["scaler"]
-encoders = data["label_encoders"]
-
-# THE FIX: Dynamically pull the EXACT column names and EXACT order from the saved scaler
-num_cols = list(scaler.feature_names_in_)
 cat_cols = ['day_of_week', 'season', 'city', 'station']
 
 # --- 3. UI FRONTEND ---
