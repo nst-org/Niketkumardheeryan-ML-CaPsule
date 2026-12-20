@@ -212,27 +212,7 @@ inference:
 inference:
   input_size: 416  # Instead of 640 (30% faster)
 ```
-### 6. Enable Advanced Features (With 16GB RAM)
 
-```yaml
-# With your 16GB RAM, you can enable premium features:
-inference:
-  frame_skip: 2  # Process more frames (you have RAM for buffering)
-  input_size: 640  # Use full resolution (RAM allows larger models)
-  
-io:
-  multi_camera: true
-  cameras:
-    in:
-      enabled: true
-    out:
-      enabled: true  # Enable second camera
-    side:
-      enabled: true  # Even third camera works well
-
-cloudinary:
-  enabled: true  # Photo upload works smoothly
-```
 ### 3. Disable Unnecessary Features
 
 ```yaml
@@ -256,6 +236,28 @@ echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governo
 # Boot to console (no desktop)
 sudo systemctl set-default multi-user.target
 sudo reboot
+```
+
+### 6. Enable Advanced Features (With 16GB RAM)
+
+```yaml
+# With your 16GB RAM, you can enable premium features:
+inference:
+  frame_skip: 2  # Process more frames (you have RAM for buffering)
+  input_size: 640  # Use full resolution (RAM allows larger models)
+  
+io:
+  multi_camera: true
+  cameras:
+    in:
+      enabled: true
+    out:
+      enabled: true  # Enable second camera
+    side:
+      enabled: true  # Even third camera works well
+
+cloudinary:
+  enabled: true  # Photo upload works smoothly
 ```
 
 ---
