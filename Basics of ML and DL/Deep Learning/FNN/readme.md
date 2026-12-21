@@ -89,8 +89,8 @@ This notebook helps beginners understand how neural networks predict continuous 
 Both notebooks follow the same workflow:
 
 1. Load the dataset.
-2. Preprocess and normalize the input data.
-3. Split the dataset into training and testing sets.
+2. Split the dataset into training and testing sets.
+3. Fit the feature scaler on the training inputs and use it to transform both sets.
 4. Build a Feedforward Neural Network with input, hidden, and output layers.
 5. Train the model using backpropagation and the Adam optimizer.
 6. Evaluate the trained model using appropriate performance metrics.
